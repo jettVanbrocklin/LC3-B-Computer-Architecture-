@@ -1,0 +1,60 @@
+.ORIG x3000
+gas .FILL #-4
+LEA R0 gas
+poop ADD R0 R1 #-2
+pee ADD R0 R1 R2
+fart AND R0 R1 #2
+AND R0 R1 R2
+LDB R2 R3 #3
+LDW R2 R3 #3
+STB R2 R3 #3
+STW R2 R3 #3
+LDB R1 R2 #0
+LDW R2 R3 #3
+XOR R1 R2 R1
+XOR R3 R2 #3
+STB R1 R2 #2
+STW R0 R2 #1
+NOP
+NOP
+NOP
+LSHF R3 R4 #2
+RSHFL R4 R3 #1
+RSHFA R6 R3 #0
+JMP R1
+JSRR R2
+TRAP x20
+TRAP x00FF
+
+LEA R1 poop
+JSR pee
+br fart
+brn pee
+brnzp poop
+brnp fart
+brp pee
+brz cum
+brnz poop
+brzp pee
+
+LEA R0 penis
+LEA R0 butt
+LEA R0 cum
+
+NOP
+NOT R2 R4
+RET
+STB R2 R3 #-1
+STW R1 R2 #2
+LDB R2 R1 #-1
+LDW R2 R1 #2
+LSHF R2, R3, #15
+RSHFL R2, R3, #15
+RSHFA R2, R3, #15
+
+HALT
+penis .FILL #263
+butt .FILL #13
+cum .FILL #-6
+
+.END
